@@ -1,46 +1,61 @@
 import { useState } from "react";
-import { Button, TextInput, StyleSheet, View } from "react-native";
+import { Button, StyleSheet,TextInput, View  } from "react-native";
 
-export default function ItemInput(props) {
-  const [enteredItemText, setEnteredItemText] = 
-    useState("");
 
-  function onPressButtonHandler() {
-    console.log(enteredItemText);
-    props.onPress(enteredItemText);
-    setEnteredItemText(""); 
-  }
 
-  return (
-    <View style={styles.container}>
-      <View style={styles.textInputContainer}>
-        <TextInput
+export default function ItemInput(props){
+  const[enteredItemText, setEnteredItemText] = useState('');
+
+  function onPressButtonHandler(){
+
+     props.onPress(enteredItemText);
+     setEnteredItemText('');
+
+
+     }
+
+    return(
+       <View style={styles.container}>
+
+        <View style={styles.Textinputcon}>
+
+          <TextInput
           style={styles.textInput}
-          placeholder="Escriba el artículo a comprar"
-          onChangeText={(enteredtext) => setEnteredItemText(enteredtext)}
+          placeholder="Escribir el Articulo de Compra:"
+
+          onChangeText={ (enteredText)=> setEnteredItemText(enteredText)}
           value={enteredItemText}
-        />
-      </View>
-      <Button title="Agregar" onPress={onPressButtonHandler} />
-    </View>
-  );
+          />
+
+        </View>
+       
+       <Button 
+       title="Agregar articulo"
+       onPress={onPressButtonHandler}
+       />
+       
+       </View>
+
+
+    );
+    
 }
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: "row",
-    padding: 24,
-  },
-  textInputContainer: {
-    flex: 1,
-    borderColor: "gray",
+
+    flexDirection:'row',
+    gap:8,
+},
+  Textinputcon:{
+    flex:1,
+    boderColor:'gray',
     borderRadius: 5,
-    borderWidth: 1,
-    backgroundColor: "lightgray",
-    marginRight: 8,
+    bordeWhidth: 1,
+    backgroundColor:'gray'
   },
-  textInput: {
-    fontSize: 16,
-    padding: 8,
-  },
+  textInput:{
+  fontSize: 14
+
+  }
 });
